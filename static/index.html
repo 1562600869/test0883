@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🐺 狼人杀局记录</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <nav class="sidebar" id="sidebar">
+        <div class="sidebar-brand">
+            <span class="brand-icon">☽</span>
+            <span class="brand-text">狼人杀</span>
+        </div>
+        <ul class="nav-list">
+            <li class="nav-item active" data-page="players">
+                <span class="nav-icon">👤</span>
+                <span class="nav-label">玩家档案</span>
+            </li>
+            <li class="nav-item" data-page="games">
+                <span class="nav-icon">🎲</span>
+                <span class="nav-label">局记录</span>
+            </li>
+            <li class="nav-item" data-page="winrate">
+                <span class="nav-icon">📊</span>
+                <span class="nav-label">胜率统计</span>
+            </li>
+            <li class="nav-item" data-page="activity">
+                <span class="nav-icon">🏆</span>
+                <span class="nav-label">活跃排行</span>
+            </li>
+        </ul>
+        <div class="sidebar-footer">
+            <span class="footer-moon">☾</span>
+            <span class="footer-text">Night Falls...</span>
+        </div>
+    </nav>
+
+    <button class="hamburger" id="hamburger">☰</button>
+
+    <main class="main-content" id="mainContent">
+        <div class="page" id="page-players">
+            <div class="page-header">
+                <h1 class="page-title">玩家档案</h1>
+                <button class="btn btn-primary" id="btnAddPlayer">+ 新增玩家</button>
+            </div>
+            <div class="player-grid" id="playerGrid"></div>
+            <div class="empty-state" id="emptyPlayers">
+                <div class="empty-icon">🃏</div>
+                <p>还没有玩家，点击上方按钮添加</p>
+            </div>
+        </div>
+
+        <div class="page hidden" id="page-games">
+            <div class="page-header">
+                <h1 class="page-title">局记录</h1>
+                <button class="btn btn-primary" id="btnAddGame">+ 新增局记录</button>
+            </div>
+            <div class="game-list" id="gameList"></div>
+            <div class="empty-state" id="emptyGames">
+                <div class="empty-icon">🌙</div>
+                <p>还没有局记录，点击上方按钮添加</p>
+            </div>
+        </div>
+
+        <div class="page hidden" id="page-winrate">
+            <div class="page-header">
+                <h1 class="page-title">胜率统计</h1>
+                <div class="select-wrapper">
+                    <select id="winratePlayer" class="select-input">
+                        <option value="">-- 选择玩家 --</option>
+                    </select>
+                </div>
+            </div>
+            <div id="winrateContent" class="winrate-content"></div>
+            <div class="empty-state" id="emptyWinrate">
+                <div class="empty-icon">📈</div>
+                <p>选择一位玩家查看各角色胜率</p>
+            </div>
+        </div>
+
+        <div class="page hidden" id="page-activity">
+            <div class="page-header">
+                <h1 class="page-title">本月活跃排行</h1>
+                <div class="select-wrapper">
+                    <select id="activityMonth" class="select-input"></select>
+                </div>
+            </div>
+            <div id="activityContent" class="activity-content"></div>
+            <div class="empty-state" id="emptyActivity">
+                <div class="empty-icon">🏆</div>
+                <p>本月暂无活跃数据</p>
+            </div>
+        </div>
+    </main>
+
+    <div class="modal-overlay hidden" id="modalOverlay">
+        <div class="modal" id="modal">
+            <div class="modal-header">
+                <h2 class="modal-title" id="modalTitle"></h2>
+                <button class="modal-close" id="modalClose">✕</button>
+            </div>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <script src="/js/app.js"></script>
+</body>
+</html>
